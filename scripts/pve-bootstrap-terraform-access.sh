@@ -12,10 +12,12 @@ USER="terraform@pve"
 TOKEN="provider"
 
 # Privileges required by bpg/proxmox for VM lifecycle, cloud-init and download-url imports.
+# NOTE: VM.Monitor is not a valid PVE privilege (verified against the live cluster's
+# /access/roles); VM console/monitor access is covered by VM.Console, which we don't need here.
 PRIVS="Datastore.Allocate Datastore.AllocateSpace Datastore.AllocateTemplate Datastore.Audit \
 Pool.Allocate Pool.Audit SDN.Use Sys.Audit Sys.Console Sys.Modify User.Modify \
 VM.Allocate VM.Audit VM.Clone VM.Config.CDROM VM.Config.Cloudinit VM.Config.CPU VM.Config.Disk \
-VM.Config.HWType VM.Config.Memory VM.Config.Network VM.Config.Options VM.Migrate VM.Monitor VM.PowerMgmt \
+VM.Config.HWType VM.Config.Memory VM.Config.Network VM.Config.Options VM.Migrate VM.PowerMgmt \
 VM.GuestAgent.Audit VM.GuestAgent.Unrestricted"
 
 if pveum role list --output-format json | grep -q "\"roleid\":\"${ROLE}\""; then
