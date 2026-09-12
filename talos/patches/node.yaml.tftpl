@@ -1,3 +1,8 @@
-machine:
-  network:
-    hostname: ${hostname}
+# Talos >= v1.12 generates a HostnameConfig (auto: stable) document; the
+# legacy machine.network.hostname field conflicts with it, so the per-node
+# hostname must be set as a HostnameConfig document with auto disabled.
+# Ref: siderolabs/talos#13064, siderolabs/terraform-provider-talos#302.
+apiVersion: v1alpha1
+kind: HostnameConfig
+hostname: ${hostname}
+auto: "off"
