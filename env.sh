@@ -13,3 +13,11 @@ set -a
 # shellcheck disable=SC1090
 . "$ENV_FILE"
 set +a
+
+# Terraform / the bpg-proxmox provider are Go programs: they only read extra CAs
+LAB_CA_BUNDLE="${LAB_CA_BUNDLE:-${XDG_CONFIG_HOME:-$HOME/.config}/lab/ca-bundle.pem}"
+if [ -f "$LAB_CA_BUNDLE" ]; then
+  export SSL_CERT_FILE="$LAB_CA_BUNDLE"
+else
+  echo "env.sh: $LAB_CA_BUNDLE not found" >&2
+fi

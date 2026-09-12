@@ -1,0 +1,12 @@
+.git
+.gitignore
+.terraform
+**/.terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.env
+*.pem
+.out
+**/.out

@@ -49,8 +49,8 @@ variable "install_image" {
     url          = optional(string, "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2")
     file_name    = optional(string, "debian-13-genericcloud-amd64.qcow2")
     datastore_id = optional(string, "local")
-    content_type = optional(string, "import") # "iso" on PVE < 8.4 (then file_name must end in .img)
-    username     = optional(string, "debian") # cloud image default user with passwordless sudo
+    content_type = optional(string, "import") 
+    username     = optional(string, "debian")
   })
   default = {}
 }

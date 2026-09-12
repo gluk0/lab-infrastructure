@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
 # Creates a least-privilege Proxmox identity for Terraform. Idempotent.
-# Run ONCE on any node of the cluster as root:
-#   ssh root@10.20.0.10 'bash -s' < scripts/pve-bootstrap-terraform-access.sh
-#
-# Prints the API token exactly once (Proxmox never shows it again). Put it in .env as
-#   PROXMOX_VE_API_TOKEN='terraform@pve!provider=<uuid>'
 set -euo pipefail
 
 ROLE="Terraform"
