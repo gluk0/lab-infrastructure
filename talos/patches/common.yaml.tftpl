@@ -1,0 +1,31 @@
+machine:
+  install:
+    disk: ${install_disk}
+    image: ${install_image}
+    wipe: false
+  network:
+    nameservers:
+%{ for s in dns_servers ~}
+      - ${s}
+%{ endfor ~}
+  time:
+    servers:
+%{ for s in ntp_servers ~}
+      - ${s}
+%{ endfor ~}
+  features:
+    hostDNS:
+      enabled: true
+      forwardKubeDNSToHost: true
+cluster:
+  network:
+    podSubnets:
+      - ${pod_cidr}
+    serviceSubnets:
+      - ${service_cidr}
+%{ if cni == "none" ~}
+    cni:
+      name: none
+  proxy:
+    disabled: true
+%{ endif ~}

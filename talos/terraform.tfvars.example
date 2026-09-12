@@ -1,0 +1,43 @@
+# Copy to terraform.tfvars. Credentials live in ../.env (source ../env.sh), never here.
+
+proxmox_insecure = false
+
+cluster = {
+  name          = "homelab"
+  vip           = "10.20.0.20"
+  talos_version = "v1.14.0"
+  # kubernetes_version = "v1.35.0"      # null = the default shipped with talos_version
+  cni = "flannel" # DECIDE BEFORE FIRST BOOTSTRAP: "none" if you want Cilium via Flux
+  allow_scheduling_on_control_planes = false
+  ntp_servers = ["10.20.0.1"]
+}
+
+vm_defaults = {
+  cpu_type     = "x86-64-v2-AES"
+  datastore_id = "local-lvm"
+  image_datastore_id = "local"
+  bridge       = "vmbr0"
+  vlan_id      = null # CONFIRM in Phase 0: 20 if vmbr0 is VLAN-aware and the host sits on vmbr0.20
+  gateway      = "10.20.0.1"
+  dns          = ["10.20.0.1"]
+  dns_domain   = "lan"
+}
+
+# One control plane per Proxmox node. VMIDs 2xx.
+control_planes = {
+  "talos-cp-01" = { vm_id = 201, node = "pve-01", ip = "10.20.0.21", cores = 2, memory_mb = 3072, disk_gb = 20 }
+  "talos-cp-02" = { vm_id = 202, node = "pve-02", ip = "10.20.0.22", cores = 2, memory_mb = 3072, disk_gb = 20 }
+  "talos-cp-03" = { vm_id = 203, node = "pve-03", ip = "10.20.0.23", cores = 2, memory_mb = 3072, disk_gb = 20 }
+}
+
+# One worker per Proxmox node. VMIDs 3xx. Add "talos-wk-04" = {...} to scale.
+workers = {
+  "talos-wk-01" = { vm_id = 301, node = "pve-01", ip = "10.20.0.31", cores = 4, memory_mb = 8192, disk_gb = 50 }
+  "talos-wk-02" = { vm_id = 302, node = "pve-02", ip = "10.20.0.32", cores = 4, memory_mb = 8192, disk_gb = 50 }
+  "talos-wk-03" = { vm_id = 303, node = "pve-03", ip = "10.20.0.33", cores = 4, memory_mb = 8192, disk_gb = 50 }
+}
+
+bootstrap = {
+  check_health = false # flip to true after the first successful apply
+  output_dir   = ".out"
+}

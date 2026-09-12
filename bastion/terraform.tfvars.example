@@ -1,0 +1,31 @@
+# Copy to terraform.tfvars. Credentials live in ../.env (source ../env.sh), never here.
+
+# Set true only if pve-root-ca.pem is not trusted locally.
+proxmox_insecure = false
+
+lab_etc_path = "../../lab-etc"
+
+node_name = "pve-03"
+vm_id     = 101
+
+vm = {
+  cores     = 2
+  memory_mb = 2048 # minimum for the nixos-anywhere kexec phase; can be lowered after install
+  disk_gb   = 20
+}
+
+# CONFIRM in Phase 0: null if vmbr0 already carries VLAN 20 untagged, 20 if vmbr0 is VLAN-aware.
+network = {
+  bridge  = "vmbr0"
+  vlan_id = null
+}
+
+# PVE < 8.4: content_type = "iso" and file_name = "debian-13-genericcloud-amd64.img"
+install_image = {
+  content_type = "import"
+}
+
+nixos_anywhere = {
+  enabled       = true
+  debug_logging = false
+}

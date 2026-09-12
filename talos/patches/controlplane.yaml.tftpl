@@ -1,0 +1,10 @@
+machine:
+  network:
+    interfaces:
+      - deviceSelector:
+          physical: true
+        dhcp: false
+        vip:
+          ip: ${vip}
+cluster:
+  allowSchedulingOnControlPlanes: ${allow_scheduling_on_control_planes}
