@@ -60,6 +60,21 @@ resource "proxmox_virtual_environment_vm" "this" {
     file_format  = "raw"
   }
 
+  dynamic "disk" {
+    for_each = var.media_disk_gb == null ? [] : [var.media_disk_gb]
+    content {
+      datastore_id = var.disk.datastore_id
+      interface    = "scsi1"
+      size         = disk.value
+      file_format  = "raw"
+      serial       = "LABMEDIA02"
+      discard      = "on"
+      ssd          = true
+      iothread     = true
+      backup       = false
+    }
+  }
+
   network_device {
     bridge      = var.network.bridge
     vlan_id     = var.network.vlan_id
