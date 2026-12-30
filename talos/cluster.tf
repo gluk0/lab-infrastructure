@@ -76,9 +76,12 @@ resource "talos_machine_configuration_apply" "worker" {
   client_configuration        = talos_machine_secrets.this.client_configuration
   machine_configuration_input = data.talos_machine_configuration.worker.machine_configuration
   node                        = each.value.ip
-  config_patches = [
-    templatefile("${path.module}/patches/node.yaml.tftpl", { hostname = each.key })
-  ]
+  config_patches = concat(
+    [templatefile("${path.module}/patches/node.yaml.tftpl", { hostname = each.key })],
+    each.value.media_disk_gb == null ? [] : [
+      templatefile("${path.module}/patches/media.yaml.tftpl", { size_gb = each.value.media_disk_gb })
+    ]
+  )
 
   # Removing a worker from tfvars drains + resets it so the node leaves cleanly.
   on_destroy = {

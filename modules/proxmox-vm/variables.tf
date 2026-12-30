@@ -62,6 +62,12 @@ variable "memory" {
   }
 }
 
+variable "media_disk_gb" {
+  description = "Optional dedicated media disk on scsi1, excluded from VM backups."
+  type        = number
+  default     = null
+}
+
 variable "disk" {
   description = <<-EOT
     Primary boot disk. Exactly one of import_from (content_type=import, uncompressed image) or

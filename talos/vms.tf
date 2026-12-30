@@ -52,6 +52,8 @@ module "worker" {
     import_from  = proxmox_download_file.talos[each.value.node].id
   }
 
+  media_disk_gb = each.value.media_disk_gb
+
   network = {
     bridge  = var.vm_defaults.bridge
     vlan_id = var.vm_defaults.vlan_id
