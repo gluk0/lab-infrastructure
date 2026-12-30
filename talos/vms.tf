@@ -43,7 +43,7 @@ module "worker" {
   description = "Talos ${var.cluster.talos_version} worker (${var.cluster.name})"
   tags        = ["talos", "worker", "terraform"]
 
-  cpu    = { cores = each.value.cores, type = var.vm_defaults.cpu_type }
+  cpu    = { cores = each.value.cores, type = coalesce(each.value.cpu_type, var.vm_defaults.cpu_type) }
   memory = { dedicated_mb = each.value.memory_mb, floating_mb = 0 }
 
   disk = {

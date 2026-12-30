@@ -70,6 +70,7 @@ variable "workers" {
     node      = string
     ip        = string
     cores     = optional(number, 4)
+    cpu_type  = optional(string)
     memory_mb = optional(number, 8192)
     disk_gb   = optional(number, 50)
   }))
