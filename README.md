@@ -1,5 +1,14 @@
 # lab-infrastructure
 
+## Proxmox web UI
+
+| Node | LAN URL |
+| --- | --- |
+| `pve-01` | https://10.20.0.10:8006/ |
+| `pve-02` | https://10.20.0.11:8006/ |
+| `pve-03` | https://10.20.0.12:8006/ |
+
+## Bastion
 
 ```sh
 cd bastion
