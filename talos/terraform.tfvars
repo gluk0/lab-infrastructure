@@ -25,7 +25,7 @@ dns_domain = "lan"
 control_planes = {
 "talos-cp-01" = { vm_id = 201, node = "pve-01", ip = "10.20.0.21", cores = 2, memory_mb = 3072, disk_gb = 20 }
 "talos-cp-02" = { vm_id = 202, node = "pve-02", ip = "10.20.0.22", cores = 2, memory_mb = 3072, disk_gb = 20 }
-"talos-cp-03" = { vm_id = 203, node = "pve-03", ip = "10.20.0.23", cores = 2, memory_mb = 3072, disk_gb = 20 }
+"talos-cp-03" = { vm_id = 203, node = "pve-03", ip = "10.20.0.23", cores = 2, memory_mb = 4096, disk_gb = 20 }
 }
 
 workers = {
