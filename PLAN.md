@@ -345,14 +345,20 @@ Patches (`talos/patches/*.yaml.tftpl`):
 Ordering: `talos_machine_configuration_apply` `depends_on = [module.control_plane, module.worker]`.
 Talos nodes come up in maintenance mode within ~30 s; the provider retries.
 
-### 5.3 Sizing (per 4c/16 GB node) ⚠️ **CONFIRM host specs**
+### 5.3 Sizing (per 4c/16 GB node; pve-03 is 32 GB — confirmed 2027-01-02)
 
 | VM | vCPU | RAM | Disk | Notes |
 |---|---|---|---|---|
-| talos-cp-0N | 2 | 3 GB | 20 GB | etcd + apiserver only; Talos minimum is 2 GB |
-| talos-wk-0N | 4 | 8 GB | 50 GB | CPU overcommit is fine; RAM is not |
-| bastion (pve-03 only) | 2 | 2 GB | 20 GB | 2 GB needed for nixos-anywhere kexec; could drop to 1 GB after |
-| **Total per node** | 6–8 | **11–13 GB** | | leaves ≥ 3 GB for PVE host |
+| talos-cp-01/02 | 2 | 3 GB | 20 GB | etcd + apiserver only; Talos minimum is 2 GB |
+| talos-wk-01/02 | 4 | 8 GB | 50 GB | CPU overcommit is fine; RAM is not |
+| talos-cp-03 | 2 | **4 GB** | 20 GB | pve-03 is 32 GB; headroom for etcd/apiserver |
+| talos-wk-03 | 4 | **16 GB** | 50 GB | Hosts the Monty KubeVirt VM (8 Gi guest) + virt-launcher + system pods |
+| bastion (pve-03 only) | 2 | 2 GB | 20 GB | 2 GB needed for nixos-anywhere kexec; negligible on a 32 GB host |
+| **Total pve-01/02** | 6 | **11 GB** | | leaves ~5 GB for PVE host |
+| **Total pve-03** | 8 | **22 GB** | | leaves ~10 GB for PVE host |
+
+Sizes live in `talos/terraform.tfvars.example` / `bastion/terraform.tfvars.example`
+(copy to the gitignored `terraform.tfvars`). Memory changes need a VM reboot after apply.
 
 Alternative if 6 VMs feels heavy: **3 control planes with `allowSchedulingOnControlPlanes: true`**
 (3 × 4c/10 GB), no dedicated workers. Fewer VMs, same HA. Trade-off: workloads share nodes with etcd.
@@ -607,8 +613,8 @@ And in `homelab` (Ansible): delete `roles/proxmox_vm_*`, `roles/k8s-*`, `playboo
 
 | # | Decision | Default | Alternatives |
 |---|---|---|---|
-| D1 | Estate | 3 × M720Q, clustered; Xeon box not included | add `pve-04` |
-| D2 | Cluster shape | 3 CP (2c/3G) + 3 workers (4c/8G) | 3 schedulable CPs only |
+| D1 | Estate | 3 × M720Q, clustered; Xeon box not included; **pve-03 has 32 GB** (confirmed 2027-01-02), pve-01/02 16 GB | add `pve-04` |
+| D2 | Cluster shape | 3 CP + 3 workers; pve-01/02: CP 3 G + wk 8 G, **pve-03: CP 4 G + wk 16 G** (32 GB host, hosts Monty) | 3 schedulable CPs only |
 | D3 | CNI | Talos default Flannel + kube-proxy | Cilium (decide **before** first bootstrap) |
 | D4 | Bastion install | nixos-anywhere from Debian cloud image | pre-built qcow2 |
 | D5 | Bastion placement | pve-03 (historically idle), VMID 101, 2c/2G/20G | any |

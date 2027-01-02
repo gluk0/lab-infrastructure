@@ -1,7 +1,11 @@
 #!/bin/sh
 # Usage: source ./env.sh   (from any directory inside the repo)
 
-ENV_FILE="$(cd "$(dirname "$0")" 2>/dev/null && pwd)/.env"
+# When sourced, $0 is the shell, not this file; use BASH_SOURCE / zsh's %x instead.
+_ENV_SH="${BASH_SOURCE[0]:-${(%):-%x}}"
+[ -n "$_ENV_SH" ] || _ENV_SH="$0"
+ENV_FILE="$(cd "$(dirname "$_ENV_SH")" 2>/dev/null && pwd)/.env"
+unset _ENV_SH
 [ -f "$ENV_FILE" ] || ENV_FILE="./.env"
 
 if [ ! -f "$ENV_FILE" ]; then

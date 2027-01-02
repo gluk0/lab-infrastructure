@@ -1,0 +1,21 @@
+# Copy to terraform.tfvars (gitignored).
+#
+# Bastion lives on pve-03 (32 GB host). 2048 MB is kept: it is the
+# nixos-anywhere kexec minimum, and 2 GB is negligible on a 32 GB host.
+# The other 32 GB allocations for pve-03 are in talos/terraform.tfvars.example.
+
+node_name = "pve-03"
+vm_id     = 101
+
+vm = {
+  cores        = 2
+  memory_mb    = 2048
+  disk_gb      = 20
+  datastore_id = "local-lvm"
+  cpu_type     = "x86-64-v2-AES"
+}
+
+network = {
+  bridge  = "vmbr0"
+  vlan_id = null
+}
